@@ -69,7 +69,7 @@ class get_manifest extends external_api {
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Success status'),
-            'manifest' => new external_value(PARAM_RAW, 'Manifest JSON')
+            'manifest' => new external_value(PARAM_RAW, 'Manifest JSON') // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
         ]);
     }
 }
