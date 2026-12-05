@@ -1,6 +1,6 @@
 /**
  * AI Practical Assessment - Grader module v3.2.0.
- * 
+ *
  * Features:
  * - Tabbed interface (Forms / Skills)
  * - S/NYS badges with real-time stats
@@ -17,17 +17,15 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
 
     let cmid = 0;
     let submissionId = 0;
-    let occasions = 1;
     let gradingData = {
         skills: {},
         forms: {}
     };
 
     return {
-        init: function(courseModuleId, subId, occasionCount) {
+        init: function(courseModuleId, subId) {
             cmid = courseModuleId;
             submissionId = subId;
-            occasions = occasionCount || 1;
             this.setupEventListeners();
             this.updateStats();
         },
@@ -164,7 +162,7 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
 
             const graded = sCount + nysCount;
             const percent = total > 0 ? Math.round((graded / total) * 100) : 0;
-            
+
             $('#pa-progress-fill').css('width', percent + '%');
             if (percent === 100) {
                 $('#pa-progress-fill').addClass('success');
@@ -177,7 +175,7 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
         handleStickyBar: function() {
             const $bar = $('#pa-summary-bar');
             const scrollTop = $(window).scrollTop();
-            
+
             if (scrollTop > 200) {
                 $bar.addClass('pa-sticky-active');
             } else {
@@ -188,9 +186,9 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
         requestAiSuggestion: function(formId) {
             const $btn = $('.pa-ai-suggest-btn[data-form-id="' + formId + '"]');
             const $text = $('#pa-ai-text-' + formId);
-            
+
             $btn.prop('disabled', true).text('Generating...');
-            
+
             setTimeout(function() {
                 $text.html('<em>AI suggestions require credits. Connect to AI engine to enable.</em>');
                 $btn.prop('disabled', false).html('<span class="pa-ai-icon"></span> Get AI Suggestion');
@@ -205,7 +203,7 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
                 if ($(this).val() === 'NYS') {
                     const $row = $(this).closest('tr, .pa-form-grading-column');
                     const feedback = $row.find('.pa-skill-feedback, .pa-form-feedback').val();
-                    
+
                     if (!feedback || feedback.trim() === '') {
                         valid = false;
                         $row.find('.pa-skill-feedback, .pa-form-feedback').addClass('pa-feedback-error');
@@ -225,7 +223,6 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
         },
 
         saveGrade: function() {
-            const self = this;
             const outcome = $('#pa-outcome').val();
             const score = $('#pa-score').val();
             const feedback = $('#pa-feedback').val();
@@ -258,6 +255,7 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
                     outcome: outcome,
                     score: score,
                     feedback: feedback,
+                    // eslint-disable-next-line camelcase
                     grading_data: JSON.stringify(gradingData)
                 },
                 success: function(response) {

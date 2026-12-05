@@ -354,7 +354,7 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: 
+    transition:
         background-color 150ms ease,
         border-color 150ms ease,
         box-shadow 150ms ease,
@@ -475,8 +475,12 @@
 }
 
 @keyframes pa-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════
@@ -641,35 +645,44 @@
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 @keyframes pa-fadeInUp {
-    from { 
-        opacity: 0; 
-        transform: translateY(8px); 
+    from {
+        opacity: 0;
+        transform: translateY(8px);
     }
-    to { 
-        opacity: 1; 
-        transform: translateY(0); 
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 @keyframes pa-scaleIn {
-    from { 
-        opacity: 0; 
-        transform: scale(0.98); 
+    from {
+        opacity: 0;
+        transform: scale(0.98);
     }
-    to { 
-        opacity: 1; 
-        transform: scale(1); 
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
 @keyframes pa-successPulse {
-    0%, 100% { box-shadow: 0 0 0 0 hsl(142 76% 36% / 0); }
-    50% { box-shadow: 0 0 0 6px hsl(142 76% 36% / 0.12); }
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 hsl(142 76% 36% / 0);
+    }
+    50% {
+        box-shadow: 0 0 0 6px hsl(142 76% 36% / 0.12);
+    }
 }
 
 @keyframes pa-checkmark {
-    0% { stroke-dashoffset: 24; }
-    100% { stroke-dashoffset: 0; }
+    0% {
+        stroke-dashoffset: 24;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
 }
 
 /* Apply entry animations */
@@ -677,10 +690,18 @@
     animation: pa-fadeInUp 0.3s var(--pa-ease, ease);
 }
 
-.pa-card:nth-child(2) { animation-delay: 0.05s; }
-.pa-card:nth-child(3) { animation-delay: 0.1s; }
-.pa-card:nth-child(4) { animation-delay: 0.15s; }
-.pa-card:nth-child(5) { animation-delay: 0.2s; }
+.pa-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+.pa-card:nth-child(3) {
+    animation-delay: 0.1s;
+}
+.pa-card:nth-child(4) {
+    animation-delay: 0.15s;
+}
+.pa-card:nth-child(5) {
+    animation-delay: 0.2s;
+}
 
 .pa-skill-completed {
     animation: pa-successPulse 0.5s ease;
@@ -768,22 +789,22 @@
     .pa-container {
         padding: var(--pa-space-4) var(--pa-space-3);
     }
-    
+
     .pa-card {
         padding: var(--pa-space-4);
     }
-    
+
     .pa-actions {
         flex-direction: column;
     }
-    
+
     /* Risk matrix mobile sizing */
     .pa-risk td {
         width: 28px;
         height: 28px;
         font-size: 10px;
     }
-    
+
     /* Progress ring mobile positioning */
     .pa-completion-ring {
         bottom: 16px;
@@ -791,11 +812,11 @@
         width: 52px;
         height: 52px;
     }
-    
+
     .pa-completion-ring-text {
         font-size: 10px;
     }
-    
+
     .pa-completion-ring-label {
         font-size: 6px;
     }
@@ -806,21 +827,13 @@
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-    
-    .pa-card,
-    .pa-skill-completed,
-    .pa-success-overlay,
-    .pa-success-modal,
-    .pa-completion-ring-progress {
-        animation: none !important;
+    .path-mod-practicalassessment .pa-card,
+    .path-mod-practicalassessment .pa-skill-completed,
+    .path-mod-practicalassessment .pa-success-overlay,
+    .path-mod-practicalassessment .pa-success-modal,
+    .path-mod-practicalassessment .pa-completion-ring-progress {
+        animation: none;
+        transition: none;
     }
 }
 
@@ -856,7 +869,7 @@
     border-radius: var(--pa-radius);
     padding: var(--pa-space-3) var(--pa-space-4);
     margin-bottom: var(--pa-space-4);
-    transition: 
+    transition:
         box-shadow 0.2s ease,
         transform 0.2s ease;
 }
@@ -889,9 +902,15 @@
     font-weight: 600;
 }
 
-.pa-stat-s { color: var(--pa-success); }
-.pa-stat-nys { color: var(--pa-error); }
-.pa-stat-pending { color: var(--pa-text-muted); }
+.pa-stat-s {
+    color: var(--pa-success);
+}
+.pa-stat-nys {
+    color: var(--pa-error);
+}
+.pa-stat-pending {
+    color: var(--pa-text-muted);
+}
 
 .pa-stat-label {
     font-size: var(--pa-text-sm);
@@ -940,7 +959,7 @@
     font-weight: 500;
     color: var(--pa-text-muted);
     cursor: pointer;
-    transition: 
+    transition:
         background-color 0.15s ease,
         border-color 0.15s ease,
         color 0.15s ease;
@@ -965,8 +984,12 @@
     display: inline-block;
 }
 
-.pa-icon-forms::before { content: "📋"; }
-.pa-icon-skills::before { content: "✓"; }
+.pa-icon-forms::before {
+    content: "📋";
+}
+.pa-icon-skills::before {
+    content: "✓";
+}
 
 .pa-tab-content {
     animation: pa-fadeInUp 0.2s ease;
@@ -1042,9 +1065,16 @@
 }
 
 @keyframes pa-shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
 }
 
 .pa-snys-selector {
@@ -1060,7 +1090,7 @@
     font-size: var(--pa-text-xs);
     font-weight: 600;
     cursor: pointer;
-    transition: 
+    transition:
         background-color 0.15s ease,
         border-color 0.15s ease,
         color 0.15s ease;
@@ -1141,7 +1171,9 @@
     font-size: var(--pa-text-xs);
 }
 
-.pa-ai-icon::before { content: "✨"; }
+.pa-ai-icon::before {
+    content: "✨";
+}
 
 .pa-ai-suggestion-text {
     font-size: var(--pa-text-sm);
@@ -1173,9 +1205,18 @@
     font-weight: 500;
 }
 
-.pa-risk-low { background: var(--pa-success-muted); color: var(--pa-success); }
-.pa-risk-medium { background: var(--pa-warning-muted); color: var(--pa-warning); }
-.pa-risk-high { background: var(--pa-error-muted); color: var(--pa-error); }
+.pa-risk-low {
+    background: var(--pa-success-muted);
+    color: var(--pa-success);
+}
+.pa-risk-medium {
+    background: var(--pa-warning-muted);
+    color: var(--pa-warning);
+}
+.pa-risk-high {
+    background: var(--pa-error-muted);
+    color: var(--pa-error);
+}
 
 .pa-nys-feedback-notice {
     background: var(--pa-warning-muted);
@@ -1263,26 +1304,26 @@
     .pa-form-review-split {
         grid-template-columns: 1fr;
     }
-    
+
     .pa-form-student-work {
         border-right: none;
         border-bottom: 1px solid var(--pa-border);
     }
-    
+
     .pa-sticky-summary {
         flex-direction: column;
         gap: var(--pa-space-3);
     }
-    
+
     .pa-summary-progress {
         width: 100%;
     }
-    
+
     .pa-grader-tabs {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
-    
+
     .pa-skills-table {
         display: block;
         overflow-x: auto;

@@ -34,8 +34,6 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
         },
 
         lookupUnit: function(code) {
-            const self = this;
-
             $('#id_unitcode').parent().addClass('loading');
 
             $.ajax({

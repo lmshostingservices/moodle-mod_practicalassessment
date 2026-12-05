@@ -146,8 +146,6 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
         },
 
         submitAssessment: function() {
-            const self = this;
-
             if (!$('#pa-declaration').is(':checked')) {
                 Notification.addNotification({
                     message: 'Please agree to the declaration before submitting.',
@@ -168,7 +166,9 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
                     data: data.forms,
                     skills: data.skills,
                     declaration: 1,
+                    // eslint-disable-next-line camelcase
                     supervisor_name: $('#supervisor_name').val() || '',
+                    // eslint-disable-next-line camelcase
                     supervisor_email: $('#supervisor_email').val() || ''
                 },
                 success: function() {
@@ -209,7 +209,9 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
                 });
 
                 canvas.addEventListener('mousemove', function(e) {
-                    if (!drawing) return;
+                    if (!drawing) {
+ return;
+}
                     ctx.lineTo(e.offsetX, e.offsetY);
                     ctx.stroke();
                 });
@@ -228,7 +230,9 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, Ajax, Notificat
                 });
 
                 canvas.addEventListener('touchmove', function(e) {
-                    if (!drawing) return;
+                    if (!drawing) {
+ return;
+}
                     e.preventDefault();
                     const rect = canvas.getBoundingClientRect();
                     const touch = e.touches[0];

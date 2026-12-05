@@ -16,7 +16,9 @@ define(['jquery'], function($) {
 
         initSignature: function() {
             const canvas = document.getElementById('signature-canvas');
-            if (!canvas) return;
+            if (!canvas) {
+ return;
+}
 
             const ctx = canvas.getContext('2d');
             let drawing = false;
@@ -40,7 +42,9 @@ define(['jquery'], function($) {
             });
 
             canvas.addEventListener('mousemove', function(e) {
-                if (!drawing) return;
+                if (!drawing) {
+ return;
+}
                 ctx.lineTo(e.offsetX, e.offsetY);
                 ctx.stroke();
             });
@@ -59,7 +63,9 @@ define(['jquery'], function($) {
             });
 
             canvas.addEventListener('touchmove', function(e) {
-                if (!drawing) return;
+                if (!drawing) {
+ return;
+}
                 e.preventDefault();
                 const rect = canvas.getBoundingClientRect();
                 const touch = e.touches[0];
