@@ -24,37 +24,61 @@
 
 namespace mod_practicalassessment;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Grading.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class grading {
+    /**
+     * Calculate auto grade.
+     *
+     * @param mixed $submission
+     * @param mixed $assessment
+     * @return float
+     */
     public static function calculate_auto_grade($submission, $assessment): float {
-        $skillsCompleted = json_decode($submission->skills_completed, true) ?? [];
-        $skillsJson = json_decode($assessment->skills_json, true) ?? [];
+        $skillscompleted = json_decode($submission->skills_completed, true) ?? [];
+        $skillsjson = json_decode($assessment->skills_json, true) ?? [];
 
-        if (empty($skillsJson)) {
+        if (empty($skillsjson)) {
             return 0;
         }
 
-        $totalSkills = count($skillsJson);
-        $completedCount = count($skillsCompleted);
+        $totalskills = count($skillsjson);
+        $completedcount = count($skillscompleted);
 
-        if ($totalSkills === 0) {
+        if ($totalskills === 0) {
             return 0;
         }
 
-        return round(($completedCount / $totalSkills) * 100, 2);
+        return round(($completedcount / $totalskills) * 100, 2);
     }
 
+    /**
+     * Is supervisor verified.
+     *
+     * @param mixed $submissionid
+     * @return bool
+     */
     public static function is_supervisor_verified($submissionid): bool {
         global $DB;
 
         $supervisor = $DB->get_record('practicalassessment_supervisor', [
-            'submissionid' => $submissionid
+            'submissionid' => $submissionid,
         ]);
 
         return $supervisor && $supervisor->decision === 'approved';
     }
 
+    /**
+     * Get completion status.
+     *
+     * @param mixed $submission
+     * @return string
+     */
     public static function get_completion_status($submission): string {
         if (empty($submission)) {
             return 'notstarted';
@@ -63,6 +87,12 @@ class grading {
         return $submission->status ?? 'draft';
     }
 
+    /**
+     * Push to gradebook.
+     *
+     * @param mixed $assessment
+     * @param mixed $submission
+     */
     public static function push_to_gradebook($assessment, $submission) {
         $grade = new \stdClass();
         $grade->userid = $submission->userid;

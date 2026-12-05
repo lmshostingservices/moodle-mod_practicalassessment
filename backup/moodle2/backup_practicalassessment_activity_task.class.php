@@ -19,21 +19,42 @@
  *
  * @package    mod_practicalassessment
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/practicalassessment/backup/moodle2/backup_practicalassessment_stepslib.php');
 
+/**
+ * Backup practicalassessment activity task.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class backup_practicalassessment_activity_task extends backup_activity_task {
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
-        $this->add_step(new backup_practicalassessment_activity_structure_step('practicalassessment_structure', 'practicalassessment.xml'));
+        $this->add_step(new backup_practicalassessment_activity_structure_step(
+            'practicalassessment_structure',
+            'practicalassessment.xml'
+        ));
     }
 
+    /**
+     * Encode content links.
+     *
+     * @param mixed $content
+     */
     public static function encode_content_links($content) {
         global $CFG;
         $base = preg_quote($CFG->wwwroot, '/');

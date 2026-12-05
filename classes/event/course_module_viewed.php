@@ -24,23 +24,40 @@
 
 namespace mod_practicalassessment\event;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Course module viewed.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class course_module_viewed extends \core\event\course_module_viewed {
+    /**
+     * Init.
+     */
     protected function init() {
         $this->data['crud'] = 'r';
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'practicalassessment';
     }
 
+    /**
+     * Get name.
+     */
     public static function get_name() {
         return get_string('eventcourse_module_viewed', 'practicalassessment');
     }
 
+    /**
+     * Get description.
+     */
     public function get_description() {
         return "The user with id '{$this->userid}' viewed the practical assessment with id '{$this->objectid}'.";
     }
 
+    /**
+     * Get url.
+     */
     public function get_url() {
         return new \moodle_url('/mod/practicalassessment/view.php', ['id' => $this->contextinstanceid]);
     }

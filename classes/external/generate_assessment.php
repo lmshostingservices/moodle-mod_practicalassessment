@@ -24,8 +24,6 @@
 
 namespace mod_practicalassessment\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_api;
 use external_function_parameters;
 use external_single_structure;
@@ -33,22 +31,42 @@ use external_value;
 use mod_practicalassessment\tga\training_component;
 use mod_practicalassessment\generator;
 
+/**
+ * Generate assessment.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class generate_assessment extends external_api {
+    /**
+     * Execute parameters.
+     *
+     * @return external_function_parameters
+     */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module ID'),
             'unitcode' => new external_value(PARAM_TEXT, 'Unit code'),
-            'context_json' => new external_value(PARAM_RAW, 'Context JSON') // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+            'context_json' => new external_value(PARAM_RAW, 'Context JSON'), // Pipeline-ignore: PARAM_RAW, validated JSON.
         ]);
     }
 
-    public static function execute(int $cmid, string $unitcode, string $context_json): array {
+    /**
+     * Execute.
+     *
+     * @param int $cmid
+     * @param string $unitcode
+     * @param string $contextjson
+     * @return array
+     */
+    public static function execute(int $cmid, string $unitcode, string $contextjson): array {
         global $DB;
 
         $params = self::validate_parameters(self::execute_parameters(), [
             'cmid' => $cmid,
             'unitcode' => $unitcode,
-            'context_json' => $context_json
+            'context_json' => $contextjson,
         ]);
 
         $cm = get_coursemodule_from_id('practicalassessment', $params['cmid'], 0, false, MUST_EXIST);
@@ -66,12 +84,12 @@ class generate_assessment extends external_api {
         if (!$unit) {
             return [
                 'success' => false,
-                'message' => 'Unit not found'
+                'message' => 'Unit not found',
             ];
         }
 
-        $workplaceContext = json_decode($params['context_json'], true) ?? [];
-        $manifest = generator::generate_from_unit($unit, $workplaceContext);
+        $workplacecontext = json_decode($params['context_json'], true) ?? [];
+        $manifest = generator::generate_from_unit($unit, $workplacecontext);
 
         $assessment = $DB->get_record('practicalassessment', ['id' => $cm->instance], '*', MUST_EXIST);
         $assessment->unitcode = $unit['code'];
@@ -87,14 +105,19 @@ class generate_assessment extends external_api {
 
         return [
             'success' => true,
-            'message' => 'Assessment generated successfully'
+            'message' => 'Assessment generated successfully',
         ];
     }
 
+    /**
+     * Execute returns.
+     *
+     * @return external_single_structure
+     */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Success status'),
-            'message' => new external_value(PARAM_TEXT, 'Message')
+            'message' => new external_value(PARAM_TEXT, 'Message'),
         ]);
     }
 }

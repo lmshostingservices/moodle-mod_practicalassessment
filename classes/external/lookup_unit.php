@@ -24,21 +24,37 @@
 
 namespace mod_practicalassessment\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_api;
 use external_function_parameters;
 use external_single_structure;
 use external_value;
 use mod_practicalassessment\tga\training_component;
 
+/**
+ * Lookup unit.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class lookup_unit extends external_api {
+    /**
+     * Execute parameters.
+     *
+     * @return external_function_parameters
+     */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'code' => new external_value(PARAM_TEXT, 'Unit code')
+            'code' => new external_value(PARAM_TEXT, 'Unit code'),
         ]);
     }
 
+    /**
+     * Execute.
+     *
+     * @param string $code
+     * @return array
+     */
     public static function execute(string $code): array {
         $params = self::validate_parameters(self::execute_parameters(), ['code' => $code]);
 
@@ -48,20 +64,25 @@ class lookup_unit extends external_api {
         if ($unit) {
             return [
                 'success' => true,
-                'unit' => json_encode($unit)
+                'unit' => json_encode($unit),
             ];
         }
 
         return [
             'success' => false,
-            'unit' => ''
+            'unit' => '',
         ];
     }
 
+    /**
+     * Execute returns.
+     *
+     * @return external_single_structure
+     */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Success status'),
-            'unit' => new external_value(PARAM_RAW, 'Unit JSON') // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+            'unit' => new external_value(PARAM_RAW, 'Unit JSON'), // Pipeline-ignore: PARAM_RAW, validated JSON.
         ]);
     }
 }

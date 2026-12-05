@@ -24,9 +24,20 @@
 
 namespace mod_practicalassessment;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Supervisor mailer.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class supervisor_mailer {
+    /**
+     * Send verification request.
+     *
+     * @param mixed $submission
+     * @param mixed $assessment
+     */
     public static function send_verification_request($submission, $assessment) {
         global $DB, $CFG;
 
@@ -43,23 +54,23 @@ class supervisor_mailer {
         $supervisor->verification_token = $token;
         $supervisor->timecreated = time();
 
-        $existingRecord = $DB->get_record('practicalassessment_supervisor', [
-            'submissionid' => $submission->id
+        $existingrecord = $DB->get_record('practicalassessment_supervisor', [
+            'submissionid' => $submission->id,
         ]);
 
-        if ($existingRecord) {
-            $supervisor->id = $existingRecord->id;
+        if ($existingrecord) {
+            $supervisor->id = $existingrecord->id;
             $DB->update_record('practicalassessment_supervisor', $supervisor);
         } else {
             $supervisor->id = $DB->insert_record('practicalassessment_supervisor', $supervisor);
         }
 
         $student = $DB->get_record('user', ['id' => $submission->userid]);
-        $verificationUrl = $CFG->wwwroot . '/mod/practicalassessment/supervisor.php?token=' . $token;
+        $verificationurl = $CFG->wwwroot . '/mod/practicalassessment/supervisor.php?token=' . $token;
 
         $subject = get_string('supervisoremailsubject', 'practicalassessment', [
             'studentname' => fullname($student),
-            'assessment' => $assessment->name
+            'assessment' => $assessment->name,
         ]);
 
         $message = get_string('supervisoremailbody', 'practicalassessment', [
@@ -67,10 +78,10 @@ class supervisor_mailer {
             'studentname' => fullname($student),
             'assessment' => $assessment->name,
             'unit' => $assessment->unitcode . ' - ' . $assessment->unitname,
-            'link' => $verificationUrl
+            'link' => $verificationurl,
         ]);
 
-        $messageHtml = nl2br($message);
+        $messagehtml = nl2br($message);
 
         $emailuser = new \stdClass();
         $emailuser->email = $submission->supervisor_email;
@@ -82,9 +93,14 @@ class supervisor_mailer {
 
         $supportuser = \core_user::get_support_user();
 
-        return email_to_user($emailuser, $supportuser, $subject, $message, $messageHtml);
+        return email_to_user($emailuser, $supportuser, $subject, $message, $messagehtml);
     }
 
+    /**
+     * Generate token.
+     *
+     * @return string
+     */
     private static function generate_token(): string {
         return bin2hex(random_bytes(32));
     }

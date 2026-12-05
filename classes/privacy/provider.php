@@ -24,8 +24,6 @@
 
 namespace mod_practicalassessment\privacy;
 
-defined('MOODLE_INTERNAL') || die();
-
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
@@ -33,10 +31,23 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 
+/**
+ * Provider.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class provider implements
     \core_privacy\local\metadata\provider,
-    \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
+    /**
+     * Get metadata.
+     *
+     * @param collection $collection
+     * @return collection
+     */
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table(
             'practicalassessment_submission',
@@ -51,6 +62,12 @@ class provider implements
         return $collection;
     }
 
+    /**
+     * Get contexts for userid.
+     *
+     * @param int $userid
+     * @return contextlist
+     */
     public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new contextlist();
 
@@ -65,7 +82,7 @@ class provider implements
         $params = [
             'contextlevel' => CONTEXT_MODULE,
             'modname' => 'practicalassessment',
-            'userid' => $userid
+            'userid' => $userid,
         ];
 
         $contextlist->add_from_sql($sql, $params);
@@ -73,6 +90,11 @@ class provider implements
         return $contextlist;
     }
 
+    /**
+     * Get users in context.
+     *
+     * @param userlist $userlist
+     */
     public static function get_users_in_context(userlist $userlist) {
         $context = $userlist->get_context();
 
@@ -89,12 +111,17 @@ class provider implements
 
         $params = [
             'modname' => 'practicalassessment',
-            'cmid' => $context->instanceid
+            'cmid' => $context->instanceid,
         ];
 
         $userlist->add_from_sql('userid', $sql, $params);
     }
 
+    /**
+     * Export user data.
+     *
+     * @param approved_contextlist $contextlist
+     */
     public static function export_user_data(approved_contextlist $contextlist) {
         global $DB;
 
@@ -112,7 +139,7 @@ class provider implements
 
             $submissions = $DB->get_records('practicalassessment_submission', [
                 'practicalassessmentid' => $cm->instance,
-                'userid' => $user->id
+                'userid' => $user->id,
             ]);
 
             foreach ($submissions as $submission) {
@@ -122,7 +149,7 @@ class provider implements
                     'forms_data' => $submission->forms_data,
                     'grade' => $submission->grade,
                     'feedback' => $submission->feedback,
-                    'timecreated' => transform::datetime($submission->timecreated)
+                    'timecreated' => transform::datetime($submission->timecreated),
                 ];
 
                 writer::with_context($context)->export_data(['submissions'], (object) $data);
@@ -130,6 +157,11 @@ class provider implements
         }
     }
 
+    /**
+     * Delete data for all users in context.
+     *
+     * @param \context $context
+     */
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
 
@@ -143,7 +175,7 @@ class provider implements
         }
 
         $submissions = $DB->get_records('practicalassessment_submission', [
-            'practicalassessmentid' => $cm->instance
+            'practicalassessmentid' => $cm->instance,
         ]);
 
         foreach ($submissions as $submission) {
@@ -153,6 +185,11 @@ class provider implements
         $DB->delete_records('practicalassessment_submission', ['practicalassessmentid' => $cm->instance]);
     }
 
+    /**
+     * Delete data for user.
+     *
+     * @param approved_contextlist $contextlist
+     */
     public static function delete_data_for_user(approved_contextlist $contextlist) {
         global $DB;
 
@@ -170,7 +207,7 @@ class provider implements
 
             $submissions = $DB->get_records('practicalassessment_submission', [
                 'practicalassessmentid' => $cm->instance,
-                'userid' => $user->id
+                'userid' => $user->id,
             ]);
 
             foreach ($submissions as $submission) {
@@ -179,11 +216,16 @@ class provider implements
 
             $DB->delete_records('practicalassessment_submission', [
                 'practicalassessmentid' => $cm->instance,
-                'userid' => $user->id
+                'userid' => $user->id,
             ]);
         }
     }
 
+    /**
+     * Delete data for users.
+     *
+     * @param approved_userlist $userlist
+     */
     public static function delete_data_for_users(approved_userlist $userlist) {
         global $DB;
 
@@ -203,7 +245,7 @@ class provider implements
         foreach ($userids as $userid) {
             $submissions = $DB->get_records('practicalassessment_submission', [
                 'practicalassessmentid' => $cm->instance,
-                'userid' => $userid
+                'userid' => $userid,
             ]);
 
             foreach ($submissions as $submission) {
@@ -212,7 +254,7 @@ class provider implements
 
             $DB->delete_records('practicalassessment_submission', [
                 'practicalassessmentid' => $cm->instance,
-                'userid' => $userid
+                'userid' => $userid,
             ]);
         }
     }

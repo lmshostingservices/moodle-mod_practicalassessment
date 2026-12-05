@@ -19,12 +19,20 @@
  *
  * @package    mod_practicalassessment
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Backup practicalassessment activity structure step.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class backup_practicalassessment_activity_structure_step extends backup_activity_structure_step {
+    /**
+     * Define structure.
+     */
     protected function define_structure() {
         $userinfo = $this->get_setting_value('userinfo');
 
@@ -61,7 +69,11 @@ class backup_practicalassessment_activity_structure_step extends backup_activity
         $practicalassessment->set_source_table('practicalassessment', ['id' => backup::VAR_ACTIVITYID]);
 
         if ($userinfo) {
-            $submission->set_source_table('practicalassessment_submission', ['practicalassessmentid' => backup::VAR_PARENTID], 'id ASC');
+            $submission->set_source_table(
+                'practicalassessment_submission',
+                ['practicalassessmentid' => backup::VAR_PARENTID],
+                'id ASC'
+            );
             $supervisor->set_source_table('practicalassessment_supervisor', ['submissionid' => backup::VAR_PARENTID], 'id ASC');
             $submission->annotate_ids('user', 'userid');
             $submission->annotate_ids('user', 'grader');

@@ -47,7 +47,7 @@ $table = new html_table();
 $table->head = [
     get_string('name'),
     get_string('unitcode', 'practicalassessment'),
-    get_string('status', 'practicalassessment')
+    get_string('status', 'practicalassessment'),
 ];
 
 foreach ($assessments as $assessment) {
@@ -58,7 +58,7 @@ foreach ($assessments as $assessment) {
 
     $submission = $DB->get_record('practicalassessment_submission', [
         'practicalassessmentid' => $assessment->id,
-        'userid' => $USER->id
+        'userid' => $USER->id,
     ]);
 
     $status = get_string('notstarted', 'practicalassessment');
@@ -69,7 +69,7 @@ foreach ($assessments as $assessment) {
     $table->data[] = [
         $link,
         $assessment->unitcode ?? '-',
-        $status
+        $status,
     ];
 }
 

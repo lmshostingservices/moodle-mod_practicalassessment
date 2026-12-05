@@ -24,27 +24,44 @@
 
 namespace mod_practicalassessment\event;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Submission graded.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class submission_graded extends \core\event\base {
+    /**
+     * Init.
+     */
     protected function init() {
         $this->data['crud'] = 'u';
         $this->data['edulevel'] = self::LEVEL_TEACHING;
         $this->data['objecttable'] = 'practicalassessment_submission';
     }
 
+    /**
+     * Get name.
+     */
     public static function get_name() {
         return get_string('eventsubmission_graded', 'practicalassessment');
     }
 
+    /**
+     * Get description.
+     */
     public function get_description() {
         return "The user with id '{$this->userid}' graded the practical assessment submission with id '{$this->objectid}'.";
     }
 
+    /**
+     * Get url.
+     */
     public function get_url() {
         return new \moodle_url('/mod/practicalassessment/grade.php', [
             'id' => $this->contextinstanceid,
-            'submission' => $this->objectid
+            'submission' => $this->objectid,
         ]);
     }
 }

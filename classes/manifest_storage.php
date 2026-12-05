@@ -30,12 +30,25 @@
 
 namespace mod_practicalassessment;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Manifest storage.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class manifest_storage {
+    /** @var mixed Threshold. */
     const THRESHOLD = 524288;
+    /** @var mixed Prefix. */
     const PREFIX    = 'gz:';
 
+    /**
+     * Compress.
+     *
+     * @param string|null $data
+     * @return string
+     */
     public static function compress(?string $data): ?string {
         if ($data === null || $data === '') {
             return $data;
@@ -48,10 +61,16 @@ class manifest_storage {
             return $data;
         }
         $result = self::PREFIX . base64_encode($compressed);
-        error_log('[PA SAVE] Compressed ' . strlen($data) . ' B → ' . strlen($result) . ' B');
+        debugging('[PA SAVE] Compressed ' . strlen($data) . ' B → ' . strlen($result) . ' B', DEBUG_DEVELOPER);
         return $result;
     }
 
+    /**
+     * Decompress.
+     *
+     * @param string|null $data
+     * @return string
+     */
     public static function decompress(?string $data): ?string {
         if ($data === null || $data === '') {
             return $data;

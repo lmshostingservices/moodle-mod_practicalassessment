@@ -24,14 +24,25 @@
 
 namespace mod_practicalassessment;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Analytics.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class analytics {
+    /**
+     * Get assessment stats.
+     *
+     * @param mixed $assessmentid
+     * @return array
+     */
     public static function get_assessment_stats($assessmentid): array {
         global $DB;
 
         $submissions = $DB->get_records('practicalassessment_submission', [
-            'practicalassessmentid' => $assessmentid
+            'practicalassessmentid' => $assessmentid,
         ]);
 
         $stats = [
@@ -42,7 +53,7 @@ class analytics {
             'graded' => 0,
             'competent' => 0,
             'not_yet_competent' => 0,
-            'average_grade' => 0
+            'average_grade' => 0,
         ];
 
         $grades = [];
@@ -69,6 +80,12 @@ class analytics {
         return $stats;
     }
 
+    /**
+     * Get skills completion rate.
+     *
+     * @param mixed $assessmentid
+     * @return array
+     */
     public static function get_skills_completion_rate($assessmentid): array {
         global $DB;
 
@@ -76,27 +93,27 @@ class analytics {
         $skills = json_decode($assessment->skills_json, true) ?? [];
 
         $submissions = $DB->get_records('practicalassessment_submission', [
-            'practicalassessmentid' => $assessmentid
+            'practicalassessmentid' => $assessmentid,
         ]);
 
-        $skillStats = [];
+        $skillstats = [];
         foreach ($skills as $skill) {
-            $skillStats[$skill['id']] = [
+            $skillstats[$skill['id']] = [
                 'description' => $skill['description'],
                 'completed' => 0,
-                'total' => count($submissions)
+                'total' => count($submissions),
             ];
         }
 
         foreach ($submissions as $submission) {
             $completed = json_decode($submission->skills_completed, true) ?? [];
-            foreach ($completed as $skillId) {
-                if (isset($skillStats[$skillId])) {
-                    $skillStats[$skillId]['completed']++;
+            foreach ($completed as $skillid) {
+                if (isset($skillstats[$skillid])) {
+                    $skillstats[$skillid]['completed']++;
                 }
             }
         }
 
-        return $skillStats;
+        return $skillstats;
     }
 }

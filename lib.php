@@ -22,8 +22,11 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Practicalassessment supports.
+ *
+ * @param mixed $feature
+ */
 function practicalassessment_supports($feature) {
     switch ($feature) {
         case FEATURE_MOD_INTRO:
@@ -43,6 +46,12 @@ function practicalassessment_supports($feature) {
     }
 }
 
+/**
+ * Practicalassessment add instance.
+ *
+ * @param mixed $data
+ * @param object|null $mform
+ */
 function practicalassessment_add_instance($data, ?object $mform = null) {
     global $DB;
 
@@ -54,7 +63,7 @@ function practicalassessment_add_instance($data, ?object $mform = null) {
         'state' => $data->state ?? 'WA',
         'country' => $data->country ?? 'Australia',
         'jobrole' => $data->jobrole ?? '',
-        'aqflevel' => $data->aqflevel ?? ''
+        'aqflevel' => $data->aqflevel ?? '',
     ];
 
     if (empty($data->context_json)) {
@@ -63,7 +72,7 @@ function practicalassessment_add_instance($data, ?object $mform = null) {
 
     $data->id = $DB->insert_record('practicalassessment', $data);
 
-    // Auto-generate assessment content if enabled and unit code is provided
+    // Auto-generate assessment content if enabled and unit code is provided.
     if (!empty($data->autogenerate) && !empty($data->unitcode)) {
         require_once(__DIR__ . '/classes/tga/training_component.php');
         require_once(__DIR__ . '/classes/generator.php');
@@ -94,6 +103,12 @@ function practicalassessment_add_instance($data, ?object $mform = null) {
     return $data->id;
 }
 
+/**
+ * Practicalassessment update instance.
+ *
+ * @param mixed $data
+ * @param object|null $mform
+ */
 function practicalassessment_update_instance($data, ?object $mform = null) {
     global $DB;
 
@@ -106,7 +121,7 @@ function practicalassessment_update_instance($data, ?object $mform = null) {
             'state' => $data->state ?? 'WA',
             'country' => $data->country ?? 'Australia',
             'jobrole' => $data->jobrole ?? '',
-            'aqflevel' => $data->aqflevel ?? ''
+            'aqflevel' => $data->aqflevel ?? '',
         ]);
     }
 
@@ -117,6 +132,11 @@ function practicalassessment_update_instance($data, ?object $mform = null) {
     return true;
 }
 
+/**
+ * Practicalassessment delete instance.
+ *
+ * @param mixed $id
+ */
 function practicalassessment_delete_instance($id) {
     global $DB;
 
@@ -132,6 +152,12 @@ function practicalassessment_delete_instance($id) {
     return true;
 }
 
+/**
+ * Practicalassessment grade item update.
+ *
+ * @param mixed $instance
+ * @param mixed $grades
+ */
 function practicalassessment_grade_item_update($instance, $grades = null) {
     global $CFG;
     require_once($CFG->libdir . '/gradelib.php');
@@ -140,7 +166,7 @@ function practicalassessment_grade_item_update($instance, $grades = null) {
         'itemname' => clean_param($instance->name, PARAM_TEXT),
         'gradetype' => GRADE_TYPE_VALUE,
         'grademax' => 100,
-        'grademin' => 0
+        'grademin' => 0,
     ];
 
     if ($grades === 'reset') {
@@ -160,6 +186,11 @@ function practicalassessment_grade_item_update($instance, $grades = null) {
     );
 }
 
+/**
+ * Practicalassessment grade item delete.
+ *
+ * @param mixed $instance
+ */
 function practicalassessment_grade_item_delete($instance) {
     global $CFG;
     require_once($CFG->libdir . '/gradelib.php');
@@ -176,6 +207,13 @@ function practicalassessment_grade_item_delete($instance) {
     );
 }
 
+/**
+ * Practicalassessment update grades.
+ *
+ * @param mixed $instance
+ * @param mixed $userid
+ * @param mixed $nullifnone
+ */
 function practicalassessment_update_grades($instance, $userid = 0, $nullifnone = true) {
     global $CFG, $DB;
     require_once($CFG->libdir . '/gradelib.php');
@@ -183,7 +221,7 @@ function practicalassessment_update_grades($instance, $userid = 0, $nullifnone =
     if ($userid) {
         $submission = $DB->get_record('practicalassessment_submission', [
             'practicalassessmentid' => $instance->id,
-            'userid' => $userid
+            'userid' => $userid,
         ]);
 
         if ($submission && $submission->grade !== null) {
@@ -202,14 +240,31 @@ function practicalassessment_update_grades($instance, $userid = 0, $nullifnone =
     }
 }
 
+/**
+ * Practicalassessment extend navigation.
+ *
+ * @param navigation_node $navnode
+ * @param mixed $course
+ * @param mixed $module
+ * @param mixed $cm
+ */
 function practicalassessment_extend_navigation(navigation_node $navnode, $course, $module, $cm) {
 }
 
+/**
+ * Practicalassessment extend settings navigation.
+ *
+ * @param mixed $settings
+ * @param mixed $navref
+ */
 function practicalassessment_extend_settings_navigation($settings, $navref) {
 }
 
+/**
+ * Mod practicalassessment get fontawesome icon map.
+ */
 function mod_practicalassessment_get_fontawesome_icon_map() {
     return [
-        'mod_practicalassessment:icon' => 'fa-clipboard-check'
+        'mod_practicalassessment:icon' => 'fa-clipboard-check',
     ];
 }

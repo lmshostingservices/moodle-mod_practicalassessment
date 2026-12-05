@@ -24,20 +24,36 @@
 
 namespace mod_practicalassessment\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_api;
 use external_function_parameters;
 use external_single_structure;
 use external_value;
 
+/**
+ * Get manifest.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class get_manifest extends external_api {
+    /**
+     * Execute parameters.
+     *
+     * @return external_function_parameters
+     */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'cmid' => new external_value(PARAM_INT, 'Course module ID')
+            'cmid' => new external_value(PARAM_INT, 'Course module ID'),
         ]);
     }
 
+    /**
+     * Execute.
+     *
+     * @param int $cmid
+     * @return array
+     */
     public static function execute(int $cmid): array {
         global $DB;
 
@@ -55,21 +71,29 @@ class get_manifest extends external_api {
             'unitCode' => $assessment->unitcode ?? '',
             'unitTitle' => $assessment->unitname ?? '',
             'scenario' => $assessment->scenario_text ?? '',
-            'skillsChecklist' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->skills_json), true) ?? [],
-            'workplaceForms' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->forms_json), true) ?? [],
-            'mappingMatrix' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->mapping_json), true) ?? []
+            'skillsChecklist' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->skills_json), true)
+                ?? [],
+            'workplaceForms' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->forms_json), true)
+                ?? [],
+            'mappingMatrix' => json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->mapping_json), true)
+                ?? [],
         ];
 
         return [
             'success' => true,
-            'manifest' => json_encode($manifest)
+            'manifest' => json_encode($manifest),
         ];
     }
 
+    /**
+     * Execute returns.
+     *
+     * @return external_single_structure
+     */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Success status'),
-            'manifest' => new external_value(PARAM_RAW, 'Manifest JSON') // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+            'manifest' => new external_value(PARAM_RAW, 'Manifest JSON'), // Pipeline-ignore: PARAM_RAW, validated JSON.
         ]);
     }
 }

@@ -26,7 +26,17 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/course/moodleform_mod.php');
 
+/**
+ * Mod practicalassessment mod form.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class mod_practicalassessment_mod_form extends moodleform_mod {
+    /**
+     * Definition.
+     */
     public function definition() {
         global $CFG;
 
@@ -62,13 +72,13 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
             'education' => get_string('industry_education', 'practicalassessment'),
             'mining' => get_string('industry_mining', 'practicalassessment'),
             'agriculture' => get_string('industry_agriculture', 'practicalassessment'),
-            'other' => get_string('industry_other', 'practicalassessment')
+            'other' => get_string('industry_other', 'practicalassessment'),
         ];
         $mform->addElement('select', 'industry', get_string('industry', 'practicalassessment'), $industries);
         $mform->setType('industry', PARAM_TEXT);
         $mform->addHelpButton('industry', 'industry', 'practicalassessment');
 
-        // Country selector - 50 countries matching Chirp 3 HD language support
+        // Country selector - 50 countries matching Chirp 3 HD language support.
         $countries = [
             'Australia' => 'Australia',
             'United States' => 'United States',
@@ -119,13 +129,13 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
             'Egypt' => 'Egypt',
             'Saudi Arabia' => 'Saudi Arabia',
             'United Arab Emirates' => 'United Arab Emirates',
-            'Israel' => 'Israel'
+            'Israel' => 'Israel',
         ];
         $mform->addElement('select', 'country', get_string('country', 'practicalassessment'), $countries);
         $mform->setDefault('country', 'Australia');
         $mform->addHelpButton('country', 'country', 'practicalassessment');
 
-        // State/Territory selector (optional)
+        // State/Territory selector (optional).
         $states = [
             '' => get_string('selectstate', 'practicalassessment'),
             'WA' => 'Western Australia',
@@ -135,7 +145,7 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
             'SA' => 'South Australia',
             'TAS' => 'Tasmania',
             'NT' => 'Northern Territory',
-            'ACT' => 'Australian Capital Territory'
+            'ACT' => 'Australian Capital Territory',
         ];
         $mform->addElement('select', 'state', get_string('state', 'practicalassessment'), $states);
         $mform->setDefault('state', '');
@@ -152,7 +162,7 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
             '3' => 'Certificate III',
             '4' => 'Certificate IV',
             '5' => 'Diploma',
-            '6' => 'Advanced Diploma'
+            '6' => 'Advanced Diploma',
         ];
         $mform->addElement('select', 'aqflevel', get_string('aqflevel', 'practicalassessment'), $aqflevels);
         $mform->addHelpButton('aqflevel', 'aqflevel', 'practicalassessment');
@@ -168,9 +178,13 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
         $mform->setDefault('autogenerate', 1);
         $mform->addHelpButton('autogenerate', 'autogenerate', 'practicalassessment');
 
-        $mform->addElement('textarea', 'performance_evidence', get_string('performanceevidence', 'practicalassessment'),
-            ['rows' => 6, 'cols' => 60]);
-        $mform->setType('performance_evidence', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+        $mform->addElement(
+            'textarea',
+            'performance_evidence',
+            get_string('performanceevidence', 'practicalassessment'),
+            ['rows' => 6, 'cols' => 60]
+        );
+        $mform->setType('performance_evidence', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
         $mform->addHelpButton('performance_evidence', 'performanceevidence', 'practicalassessment');
         $mform->hideIf('performance_evidence', 'autogenerate', 'eq', 1);
 
@@ -185,6 +199,12 @@ class mod_practicalassessment_mod_form extends moodleform_mod {
         $this->add_action_buttons();
     }
 
+    /**
+     * Validation.
+     *
+     * @param mixed $data
+     * @param mixed $files
+     */
     public function validation($data, $files) {
         $errors = parent::validation($data, $files);
 

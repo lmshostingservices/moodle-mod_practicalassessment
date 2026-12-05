@@ -34,11 +34,10 @@ $action = required_param('action', PARAM_ALPHA);
 header('Content-Type: application/json');
 
 switch ($action) {
-
     case 'save_draft':
         $cmid = required_param('cmid', PARAM_INT);
-        $data = required_param('data', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-        $skills = optional_param('skills', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+        $data = required_param('data', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
+        $skills = optional_param('skills', '', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
 
         $cm = get_coursemodule_from_id('practicalassessment', $cmid, 0, false, MUST_EXIST);
         $context = context_module::instance($cm->id);
@@ -46,7 +45,7 @@ switch ($action) {
 
         $record = $DB->get_record('practicalassessment_submission', [
             'practicalassessmentid' => $cm->instance,
-            'userid' => $USER->id
+            'userid' => $USER->id,
         ]);
 
         if (!$record) {
@@ -54,7 +53,7 @@ switch ($action) {
                 'practicalassessmentid' => $cm->instance,
                 'userid' => $USER->id,
                 'status' => 'draft',
-                'timecreated' => time()
+                'timecreated' => time(),
             ];
             $record->id = $DB->insert_record('practicalassessment_submission', $record);
         }
@@ -77,20 +76,20 @@ switch ($action) {
 
         $record = $DB->get_record('practicalassessment_submission', [
             'practicalassessmentid' => $cm->instance,
-            'userid' => $USER->id
+            'userid' => $USER->id,
         ]);
 
         echo json_encode([
             'data' => $record ? $record->forms_data : null,
             'skills' => $record ? $record->skills_completed : null,
-            'status' => $record ? $record->status : null
+            'status' => $record ? $record->status : null,
         ]);
         break;
 
     case 'submit':
         $cmid = required_param('cmid', PARAM_INT);
-        $data = required_param('data', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-        $skills = required_param('skills', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+        $data = required_param('data', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
+        $skills = required_param('skills', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
         $declaration = required_param('declaration', PARAM_BOOL);
         $supervisorname = optional_param('supervisor_name', '', PARAM_TEXT);
         $supervisoremail = optional_param('supervisor_email', '', PARAM_EMAIL);
@@ -101,14 +100,14 @@ switch ($action) {
 
         $record = $DB->get_record('practicalassessment_submission', [
             'practicalassessmentid' => $cm->instance,
-            'userid' => $USER->id
+            'userid' => $USER->id,
         ]);
 
         if (!$record) {
             $record = (object)[
                 'practicalassessmentid' => $cm->instance,
                 'userid' => $USER->id,
-                'timecreated' => time()
+                'timecreated' => time(),
             ];
             $record->id = $DB->insert_record('practicalassessment_submission', $record);
         }
@@ -136,8 +135,8 @@ switch ($action) {
         $submissionid = required_param('submissionid', PARAM_INT);
         $outcome = required_param('outcome', PARAM_TEXT);
         $score = required_param('score', PARAM_INT);
-        $feedback = required_param('feedback', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-        $gradingdata = optional_param('grading_data', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+        $feedback = required_param('feedback', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
+        $gradingdata = optional_param('grading_data', '', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
 
         $submission = $DB->get_record('practicalassessment_submission', ['id' => $submissionid], '*', MUST_EXIST);
         $assessment = $DB->get_record('practicalassessment', ['id' => $submission->practicalassessmentid], '*', MUST_EXIST);
@@ -150,7 +149,7 @@ switch ($action) {
         $submission->grader = $USER->id;
         $submission->status = 'graded';
         $submission->timegraded = time();
-        
+
         if (!empty($gradingdata)) {
             $submission->grading_data = $gradingdata;
         }

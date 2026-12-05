@@ -24,9 +24,21 @@
 
 namespace mod_practicalassessment;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Generator.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class generator {
+    /**
+     * Generate from unit.
+     *
+     * @param array $unit
+     * @param array $context
+     * @return array
+     */
     public static function generate_from_unit(array $unit, array $context): array {
         $manifest = [
             'unitCode' => $unit['code'] ?? '',
@@ -40,8 +52,8 @@ class generator {
             'metadata' => [
                 'generatedAt' => date('c'),
                 'engineVersion' => '1.0.0',
-                'aiAssisted' => true
-            ]
+                'aiAssisted' => true,
+            ],
         ];
 
         $manifest['mappingMatrix'] = self::derive_mapping($unit, $manifest['workplaceForms'], $manifest['skillsChecklist']);
@@ -49,8 +61,15 @@ class generator {
         return $manifest;
     }
 
+    /**
+     * Generate scenario.
+     *
+     * @param array $unit
+     * @param array $context
+     * @return string
+     */
     private static function generate_scenario(array $unit, array $context): string {
-        // Use empty() to catch both null and empty strings
+        // Use empty() to catch both null and empty strings.
         $industry = !empty($context['industry']) ? $context['industry'] : 'your workplace';
         $jobrole = !empty($context['jobrole']) ? $context['jobrole'] : 'worker';
         $title = !empty($unit['title']) ? $unit['title'] : 'this unit';
@@ -60,13 +79,22 @@ class generator {
                "Complete the following tasks and documentation to provide evidence of your skills and knowledge.";
     }
 
+    /**
+     * Derive skills checklist.
+     *
+     * @param array $unit
+     * @return array
+     */
     private static function derive_skills_checklist(array $unit): array {
         $skills = [];
         $id = 1;
 
-        // Log if no PE data available for debugging
+        // Log if no PE data available for debugging.
         if (empty($unit['performanceEvidence']) && empty($unit['elements'])) {
-            debugging('PA Generator: No performance evidence or elements found in unit data - skills checklist will be empty', DEBUG_DEVELOPER);
+            debugging(
+                'PA Generator: No performance evidence or elements found in unit data - skills checklist will be empty',
+                DEBUG_DEVELOPER
+            );
         }
 
         if (!empty($unit['performanceEvidence'])) {
@@ -74,7 +102,7 @@ class generator {
                 $skills[] = [
                     'id' => 'skill_' . $id++,
                     'description' => $pe,
-                    'criteria' => []
+                    'criteria' => [],
                 ];
             }
         }
@@ -86,7 +114,7 @@ class generator {
                         $skills[] = [
                             'id' => 'skill_' . $id++,
                             'description' => $pc,
-                            'criteria' => [$element['code'] ?? '']
+                            'criteria' => [$element['code'] ?? ''],
                         ];
                     }
                 }
@@ -96,19 +124,26 @@ class generator {
         return $skills;
     }
 
+    /**
+     * Derive workplace forms.
+     *
+     * @param array $unit
+     * @param array $context
+     * @return array
+     */
     private static function derive_workplace_forms(array $unit, array $context): array {
         $forms = [];
-        $formId = 1;
+        $formid = 1;
 
         if (!empty($unit['performanceEvidence'])) {
             foreach ($unit['performanceEvidence'] as $pe) {
                 if (preg_match('/record|document|complete|report|log|form|checklist/i', $pe)) {
                     $forms[] = [
-                        'id' => 'form_' . $formId++,
+                        'id' => 'form_' . $formid++,
                         'title' => self::derive_form_title($pe, $unit['title'] ?? ''),
                         'purpose' => $pe,
                         'relatedCriteria' => [],
-                        'fields' => self::derive_form_fields($pe)
+                        'fields' => self::derive_form_fields($pe),
                     ];
                 }
             }
@@ -116,7 +151,7 @@ class generator {
 
         if (empty($forms)) {
             $forms[] = [
-                'id' => 'form_' . $formId++,
+                'id' => 'form_' . $formid++,
                 'title' => 'Workplace Task Record',
                 'purpose' => 'Document the completion of workplace tasks',
                 'relatedCriteria' => [],
@@ -124,15 +159,22 @@ class generator {
                     ['id' => 'date', 'label' => 'Date completed', 'type' => 'date', 'required' => true],
                     ['id' => 'tasks', 'label' => 'Tasks performed', 'type' => 'textarea', 'required' => true],
                     ['id' => 'outcomes', 'label' => 'Outcomes achieved', 'type' => 'textarea', 'required' => true],
-                    ['id' => 'signature', 'label' => 'Worker signature', 'type' => 'signature', 'required' => true]
-                ]
+                    ['id' => 'signature', 'label' => 'Worker signature', 'type' => 'signature', 'required' => true],
+                ],
             ];
         }
 
         return $forms;
     }
 
-    private static function derive_form_title(string $evidence, string $unitTitle): string {
+    /**
+     * Derive form title.
+     *
+     * @param string $evidence
+     * @param string $unittitle
+     * @return string
+     */
+    private static function derive_form_title(string $evidence, string $unittitle): string {
         if (preg_match('/hazard/i', $evidence)) {
             return 'Hazard Report';
         }
@@ -158,9 +200,15 @@ class generator {
         return 'Work Record';
     }
 
+    /**
+     * Derive form fields.
+     *
+     * @param string $evidence
+     * @return array
+     */
     private static function derive_form_fields(string $evidence): array {
         $fields = [
-            ['id' => 'date', 'label' => 'Date', 'type' => 'date', 'required' => true]
+            ['id' => 'date', 'label' => 'Date', 'type' => 'date', 'required' => true],
         ];
 
         if (preg_match('/hazard/i', $evidence)) {
@@ -168,13 +216,13 @@ class generator {
             $fields[] = ['id' => 'hazard_desc', 'label' => 'Hazard description', 'type' => 'textarea', 'required' => true];
             $fields[] = ['id' => 'risk_level', 'label' => 'Risk level', 'type' => 'matrix_5x5', 'required' => true];
             $fields[] = ['id' => 'controls', 'label' => 'Control measures', 'type' => 'textarea', 'required' => true];
-        } elseif (preg_match('/incident/i', $evidence)) {
+        } else if (preg_match('/incident/i', $evidence)) {
             $fields[] = ['id' => 'time', 'label' => 'Time of incident', 'type' => 'text', 'required' => true];
             $fields[] = ['id' => 'location', 'label' => 'Location', 'type' => 'text', 'required' => true];
             $fields[] = ['id' => 'description', 'label' => 'Incident description', 'type' => 'textarea', 'required' => true];
             $fields[] = ['id' => 'injuries', 'label' => 'Injuries/damage', 'type' => 'textarea', 'required' => false];
             $fields[] = ['id' => 'actions', 'label' => 'Corrective actions', 'type' => 'textarea', 'required' => true];
-        } elseif (preg_match('/risk|assessment/i', $evidence)) {
+        } else if (preg_match('/risk|assessment/i', $evidence)) {
             $fields[] = ['id' => 'activity', 'label' => 'Activity/task', 'type' => 'text', 'required' => true];
             $fields[] = ['id' => 'hazards', 'label' => 'Identified hazards', 'type' => 'textarea', 'required' => true];
             $fields[] = ['id' => 'risk_rating', 'label' => 'Risk rating', 'type' => 'matrix_5x5', 'required' => true];
@@ -190,6 +238,12 @@ class generator {
         return $fields;
     }
 
+    /**
+     * Derive supervisor requirement.
+     *
+     * @param array $unit
+     * @return array
+     */
     private static function derive_supervisor_requirement(array $unit): array {
         $requires = false;
 
@@ -200,15 +254,24 @@ class generator {
 
         return [
             'required' => $requires,
-            'declarationText' => 'I confirm that the student completed the above tasks in the workplace and the information provided is accurate.',
+            'declarationText' => 'I confirm that the student completed the above tasks in the workplace ' .
+                'and the information provided is accurate.',
             'verificationFields' => [
                 ['label' => 'Supervisor name', 'type' => 'text'],
                 ['label' => 'Supervisor position', 'type' => 'text'],
-                ['label' => 'Signature', 'type' => 'signature']
-            ]
+                ['label' => 'Signature', 'type' => 'signature'],
+            ],
         ];
     }
 
+    /**
+     * Derive mapping.
+     *
+     * @param array $unit
+     * @param array $forms
+     * @param array $skills
+     * @return array
+     */
     private static function derive_mapping(array $unit, array $forms, array $skills): array {
         $mappings = [];
 
@@ -220,7 +283,7 @@ class generator {
                             $mappings[] = [
                                 'criterion' => ($element['code'] ?? '') . ' - ' . $pc,
                                 'evidence' => $skill['description'],
-                                'source' => 'Observation'
+                                'source' => 'Observation',
                             ];
                         }
 
@@ -229,7 +292,7 @@ class generator {
                                 $mappings[] = [
                                     'criterion' => ($element['code'] ?? '') . ' - ' . $pc,
                                     'evidence' => $form['title'] . ' - ' . $field['label'],
-                                    'source' => 'Document'
+                                    'source' => 'Document',
                                 ];
                             }
                         }

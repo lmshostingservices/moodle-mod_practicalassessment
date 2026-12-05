@@ -24,12 +24,24 @@
 
 namespace mod_practicalassessment\output;
 
-defined('MOODLE_INTERNAL') || die();
-
 use plugin_renderer_base;
 use html_writer;
 
+/**
+ * Renderer.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class renderer extends plugin_renderer_base {
+    /**
+     * Card.
+     *
+     * @param string $title
+     * @param string $content
+     * @return string
+     */
     public function card(string $title, string $content): string {
         return html_writer::div(
             html_writer::tag('h3', $title, ['class' => 'pa-card-title']) .
@@ -38,6 +50,13 @@ class renderer extends plugin_renderer_base {
         );
     }
 
+    /**
+     * Badge.
+     *
+     * @param string $text
+     * @param string $type
+     * @return string
+     */
     public function badge(string $text, string $type = ''): string {
         $class = 'pa-badge';
         if ($type) {
@@ -46,12 +65,18 @@ class renderer extends plugin_renderer_base {
         return html_writer::span($text, $class);
     }
 
+    /**
+     * Status badge.
+     *
+     * @param string $status
+     * @return string
+     */
     public function status_badge(string $status): string {
         $types = [
             'draft' => 'secondary',
             'submitted' => 'warning',
             'supervisor_verified' => 'success',
-            'graded' => 'success'
+            'graded' => 'success',
         ];
 
         $type = $types[$status] ?? 'secondary';

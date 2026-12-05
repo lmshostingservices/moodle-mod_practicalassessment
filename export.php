@@ -16,7 +16,7 @@
 
 /**
  * AI Practical Assessment - Export mapping matrix v3.2.0.
- * 
+ *
  * 8-Column ASQA Audit Format:
  * 1. Criterion (Unit Element/PC code)
  * 2. Task (Description of task)
@@ -54,7 +54,7 @@ if (!empty($assessment->mapping_json)) {
 
 $submission = null;
 $grader = null;
-$gradingData = [];
+$gradingdata = [];
 
 if ($submissionid) {
     $submission = $DB->get_record('practicalassessment_submission', ['id' => $submissionid]);
@@ -62,7 +62,7 @@ if ($submissionid) {
         $grader = $DB->get_record('user', ['id' => $submission->grader]);
     }
     if ($submission && property_exists($submission, 'grading_data') && !empty($submission->grading_data)) {
-        $gradingData = json_decode($submission->grading_data, true) ?? [];
+        $gradingdata = json_decode($submission->grading_data, true) ?? [];
     }
 }
 
@@ -76,7 +76,7 @@ if ($format === 'csv') {
 
     $output = fopen('php://output', 'w');
 
-    fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
+    fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
     fputcsv($output, [
         get_string('criterion', 'practicalassessment'),
@@ -86,43 +86,43 @@ if ($format === 'csv') {
         get_string('assessmentmethod', 'practicalassessment'),
         get_string('dateassessed', 'practicalassessment'),
         get_string('assessor', 'practicalassessment'),
-        get_string('outcome', 'practicalassessment')
+        get_string('outcome', 'practicalassessment'),
     ]);
 
     foreach ($mapping as $row) {
-        $criterionCode = $row['criterion'] ?? '';
+        $criterioncode = $row['criterion'] ?? '';
         $task = $row['task'] ?? $row['evidence'] ?? '';
-        $formField = $row['formField'] ?? $row['evidence'] ?? '';
-        $evidenceType = $row['evidenceType'] ?? $row['source'] ?? 'Document';
-        $assessmentMethod = $row['assessmentMethod'] ?? get_assessment_method($evidenceType);
-        
-        $dateAssessed = '';
-        $assessorName = '';
+        $formfield = $row['formField'] ?? $row['evidence'] ?? '';
+        $evidencetype = $row['evidenceType'] ?? $row['source'] ?? 'Document';
+        $assessmentmethod = $row['assessmentMethod'] ?? get_assessment_method($evidencetype);
+
+        $dateassessed = '';
+        $assessorname = '';
         $outcome = 'Pending';
-        
+
         if ($submission) {
-            $dateAssessed = $submission->timegraded ? date('Y-m-d', $submission->timegraded) : '';
-            $assessorName = $grader ? fullname($grader) : '';
-            
+            $dateassessed = $submission->timegraded ? date('Y-m-d', $submission->timegraded) : '';
+            $assessorname = $grader ? fullname($grader) : '';
+
             if ($submission->grade !== null) {
                 $outcome = $submission->grade >= 50 ? 'S' : 'NYS';
             }
-            
-            $skillKey = extract_skill_key($formField);
-            if (isset($gradingData['skills'][$skillKey])) {
-                $outcome = $gradingData['skills'][$skillKey]['result'] ?? 'Pending';
+
+            $skillkey = extract_skill_key($formfield);
+            if (isset($gradingdata['skills'][$skillkey])) {
+                $outcome = $gradingdata['skills'][$skillkey]['result'] ?? 'Pending';
             }
         }
 
         fputcsv($output, [
-            $criterionCode,
+            $criterioncode,
             $task,
-            $formField,
-            $evidenceType,
-            $assessmentMethod,
-            $dateAssessed,
-            $assessorName,
-            $outcome
+            $formfield,
+            $evidencetype,
+            $assessmentmethod,
+            $dateassessed,
+            $assessorname,
+            $outcome,
         ]);
     }
 
@@ -136,8 +136,13 @@ if ($format === 'pdf') {
 
 redirect(new moodle_url('/mod/practicalassessment/view.php', ['id' => $id]));
 
-function get_assessment_method($evidenceType) {
-    switch (strtolower($evidenceType)) {
+/**
+ * Get assessment method.
+ *
+ * @param mixed $evidencetype
+ */
+function get_assessment_method($evidencetype) {
+    switch (strtolower($evidencetype)) {
         case 'observation':
             return 'Direct observation of practical demonstration';
         case 'document':
@@ -154,6 +159,11 @@ function get_assessment_method($evidenceType) {
     }
 }
 
+/**
+ * Extract skill key.
+ *
+ * @param mixed $text
+ */
 function extract_skill_key($text) {
     if (preg_match('/skill_(\d+)/', $text, $m)) {
         return 'skill_' . $m[1];
@@ -161,6 +171,11 @@ function extract_skill_key($text) {
     return sanitize_string($text);
 }
 
+/**
+ * Sanitize string.
+ *
+ * @param mixed $text
+ */
 function sanitize_string($text) {
     return preg_replace('/[^a-zA-Z0-9_]/', '_', strtolower(substr($text, 0, 50)));
 }

@@ -29,6 +29,6 @@ $definitions = [
         'mode' => cache_store::MODE_APPLICATION,
         'simplekeys' => true,
         'simpledata' => false,
-        'ttl' => 604800
-    ]
+        'ttl' => 604800,
+    ],
 ];

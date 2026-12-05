@@ -16,7 +16,7 @@
 
 /**
  * AI Practical Assessment - Assessor grading page v3.2.0.
- * 
+ *
  * Features:
  * - Tabbed interface (Tab 1: Forms, Tab 2: Skills)
  * - S/NYS badges per criterion
@@ -75,7 +75,7 @@ $submissiondata = [
     'skills' => json_decode($submission->skills_completed, true) ?? [],
     'forms' => json_decode($submission->forms_data, true) ?? [],
     'declaration' => $submission->declaration_agreed,
-    'status' => $submission->status
+    'status' => $submission->status,
 ];
 
 $occasions = $assessment->occasions ?? 1;
@@ -90,7 +90,7 @@ echo \mod_practicalassessment\output\grader::render($submission, $cm->id, $asses
 echo \mod_practicalassessment\output\grader::render_forms_review($manifest['workplaceForms'] ?? [], $submissiondata['forms']);
 
 echo \mod_practicalassessment\output\grader::render_skills_review(
-    $manifest['skillsChecklist'] ?? [], 
+    $manifest['skillsChecklist'] ?? [],
     $submissiondata['skills'],
     $occasions
 );
@@ -122,7 +122,7 @@ if ($supervisor) {
 
 echo '</div>';
 
-// Load required strings for JavaScript
+// Load required strings for JavaScript.
 $PAGE->requires->string_for_js('savegrade', 'mod_practicalassessment');
 $PAGE->requires->string_for_js('feedback', 'mod_practicalassessment');
 $PAGE->requires->string_for_js('nysfeedbackrequired', 'mod_practicalassessment');

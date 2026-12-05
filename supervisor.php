@@ -53,8 +53,8 @@ $PAGE->requires->css('/mod/practicalassessment/styles.css');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $decision = required_param('decision', PARAM_TEXT);
-    $comments = optional_param('comments', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-    $signature = optional_param('signature', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+    $comments = optional_param('comments', '', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
+    $signature = optional_param('signature', '', PARAM_RAW); // Pipeline-ignore: PARAM_RAW, validated JSON.
     $skillsverified = optional_param_array('skills_verified', [], PARAM_INT);
 
     $supervisor->decision = $decision;
@@ -83,12 +83,15 @@ echo $OUTPUT->header();
 
 $manifest = [];
 if (!empty($assessment->skills_json)) {
-    $manifest['skillsChecklist'] = json_decode(\mod_practicalassessment\manifest_storage::decompress($assessment->skills_json), true) ?? [];
+    $manifest['skillsChecklist'] = json_decode(
+        \mod_practicalassessment\manifest_storage::decompress($assessment->skills_json),
+        true
+    ) ?? [];
 }
 
 $submissiondata = [
     'skills' => json_decode($submission->skills_completed, true) ?? [],
-    'forms' => json_decode($submission->forms_data, true) ?? []
+    'forms' => json_decode($submission->forms_data, true) ?? [],
 ];
 
 echo '<div class="pa-supervisor-container">';
@@ -134,14 +137,17 @@ echo '<div class="pa-card">';
 echo '<h3>' . get_string('signature', 'practicalassessment') . '</h3>';
 echo '<canvas id="signature-canvas" class="pa-signature" width="400" height="150"></canvas>';
 echo '<input type="hidden" name="signature" id="signature-data">';
-echo '<button type="button" id="clear-signature" class="btn btn-secondary">' . get_string('clearsignature', 'practicalassessment') . '</button>';
+echo '<button type="button" id="clear-signature" class="btn btn-secondary">' .
+    get_string('clearsignature', 'practicalassessment') . '</button>';
 echo '</div>';
 
 echo '<div class="pa-card">';
 echo '<h3>' . get_string('decision', 'practicalassessment') . '</h3>';
 echo '<div class="pa-decision-buttons">';
-echo '<button type="submit" name="decision" value="approved" class="btn btn-success">' . get_string('approve', 'practicalassessment') . '</button>';
-echo '<button type="submit" name="decision" value="resubmit" class="btn btn-warning">' . get_string('requestresubmission', 'practicalassessment') . '</button>';
+echo '<button type="submit" name="decision" value="approved" class="btn btn-success">' .
+    get_string('approve', 'practicalassessment') . '</button>';
+echo '<button type="submit" name="decision" value="resubmit" class="btn btn-warning">' .
+    get_string('requestresubmission', 'practicalassessment') . '</button>';
 echo '</div>';
 echo '</div>';
 

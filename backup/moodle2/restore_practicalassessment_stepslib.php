@@ -19,12 +19,20 @@
  *
  * @package    mod_practicalassessment
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Restore practicalassessment activity structure step.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class restore_practicalassessment_activity_structure_step extends restore_activity_structure_step {
+    /**
+     * Define structure.
+     */
     protected function define_structure() {
         $paths = [];
         $userinfo = $this->get_setting_value('userinfo');
@@ -32,13 +40,24 @@ class restore_practicalassessment_activity_structure_step extends restore_activi
         $paths[] = new restore_path_element('practicalassessment', '/activity/practicalassessment');
 
         if ($userinfo) {
-            $paths[] = new restore_path_element('practicalassessment_submission', '/activity/practicalassessment/submissions/submission');
-            $paths[] = new restore_path_element('practicalassessment_supervisor', '/activity/practicalassessment/submissions/submission/supervisors/supervisor');
+            $paths[] = new restore_path_element(
+                'practicalassessment_submission',
+                '/activity/practicalassessment/submissions/submission'
+            );
+            $paths[] = new restore_path_element(
+                'practicalassessment_supervisor',
+                '/activity/practicalassessment/submissions/submission/supervisors/supervisor'
+            );
         }
 
         return $this->prepare_activity_structure($paths);
     }
 
+    /**
+     * Process practicalassessment.
+     *
+     * @param mixed $data
+     */
     protected function process_practicalassessment($data) {
         global $DB;
 
@@ -52,6 +71,11 @@ class restore_practicalassessment_activity_structure_step extends restore_activi
         $this->apply_activity_instance($newitemid);
     }
 
+    /**
+     * Process practicalassessment submission.
+     *
+     * @param mixed $data
+     */
     protected function process_practicalassessment_submission($data) {
         global $DB;
 
@@ -70,6 +94,11 @@ class restore_practicalassessment_activity_structure_step extends restore_activi
         $this->set_mapping('practicalassessment_submission', $oldid, $newitemid, true);
     }
 
+    /**
+     * Process practicalassessment supervisor.
+     *
+     * @param mixed $data
+     */
     protected function process_practicalassessment_supervisor($data) {
         global $DB;
 
@@ -83,6 +112,9 @@ class restore_practicalassessment_activity_structure_step extends restore_activi
         $this->set_mapping('practicalassessment_supervisor', $oldid, $newitemid);
     }
 
+    /**
+     * After execute.
+     */
     protected function after_execute() {
         $this->add_related_files('mod_practicalassessment', 'intro', null);
         $this->add_related_files('mod_practicalassessment', 'submission', 'practicalassessment_submission');

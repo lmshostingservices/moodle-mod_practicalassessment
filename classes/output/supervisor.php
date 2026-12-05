@@ -24,11 +24,22 @@
 
 namespace mod_practicalassessment\output;
 
-defined('MOODLE_INTERNAL') || die();
-
 use html_writer;
 
+/**
+ * Supervisor.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class supervisor {
+    /**
+     * Render.
+     *
+     * @param array $manifest
+     * @return string
+     */
     public static function render(array $manifest): string {
         if (empty($manifest['supervisorEvidence']['required'])) {
             return '';
@@ -52,6 +63,12 @@ class supervisor {
         return html_writer::div($out, 'pa-supervisor');
     }
 
+    /**
+     * Render field.
+     *
+     * @param array $field
+     * @return string
+     */
     private static function render_field(array $field): string {
         $name = 'supervisor_' . strtolower(str_replace(' ', '_', $field['label']));
 
@@ -63,12 +80,12 @@ class supervisor {
                         'class' => 'pa-signature',
                         'width' => 400,
                         'height' => 150,
-                        'id' => 'signature-canvas'
+                        'id' => 'signature-canvas',
                     ]) .
                     html_writer::empty_tag('input', [
                         'type' => 'hidden',
                         'name' => 'signature',
-                        'id' => 'signature-data'
+                        'id' => 'signature-data',
                     ]),
                     'pa-field pa-signature-wrap'
                 );
@@ -86,7 +103,7 @@ class supervisor {
                     html_writer::empty_tag('input', [
                         'type' => 'text',
                         'name' => $name,
-                        'placeholder' => $field['label']
+                        'placeholder' => $field['label'],
                     ]),
                     'pa-field'
                 );

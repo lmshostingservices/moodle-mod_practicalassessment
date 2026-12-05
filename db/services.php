@@ -32,7 +32,7 @@ $functions = [
         'description' => 'Get the assessment manifest for an activity',
         'type' => 'read',
         'ajax' => true,
-        'loginrequired' => true
+        'loginrequired' => true,
     ],
 
     'mod_practicalassessment_save_submission' => [
@@ -41,7 +41,7 @@ $functions = [
         'description' => 'Save student submission data',
         'type' => 'write',
         'ajax' => true,
-        'loginrequired' => true
+        'loginrequired' => true,
     ],
 
     'mod_practicalassessment_generate_assessment' => [
@@ -50,7 +50,7 @@ $functions = [
         'description' => 'Generate assessment from unit code',
         'type' => 'write',
         'ajax' => true,
-        'loginrequired' => true
+        'loginrequired' => true,
     ],
 
     'mod_practicalassessment_lookup_unit' => [
@@ -59,8 +59,8 @@ $functions = [
         'description' => 'Lookup unit from TGA',
         'type' => 'read',
         'ajax' => true,
-        'loginrequired' => true
-    ]
+        'loginrequired' => true,
+    ],
 
 ];
 
@@ -70,9 +70,9 @@ $services = [
             'mod_practicalassessment_get_manifest',
             'mod_practicalassessment_save_submission',
             'mod_practicalassessment_generate_assessment',
-            'mod_practicalassessment_lookup_unit'
+            'mod_practicalassessment_lookup_unit',
         ],
         'restrictedusers' => 0,
-        'enabled' => 1
-    ]
+        'enabled' => 1,
+    ],
 ];

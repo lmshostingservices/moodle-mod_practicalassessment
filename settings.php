@@ -16,7 +16,7 @@
 
 /**
  * AI Practical Assessment - Settings.
- * 
+ *
  * Note: TGA credentials are handled server-side via the EssayGraderAI API.
  * No plugin settings required - just Site ID and API Key from central config.
  *
@@ -24,8 +24,6 @@
  * @copyright  2025 AI Grader <support@lmshostingservices.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-defined('MOODLE_INTERNAL') || die();
 
 // No settings needed - all configuration handled via AI Grader Central Config
 // and server-side TGA authentication.

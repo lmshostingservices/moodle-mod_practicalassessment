@@ -74,13 +74,13 @@ $manifest['supervisorEvidence'] = [
     'verificationFields' => [
         ['label' => get_string('supervisorname', 'practicalassessment'), 'type' => 'text'],
         ['label' => get_string('supervisorposition', 'practicalassessment'), 'type' => 'text'],
-        ['label' => get_string('signature', 'practicalassessment'), 'type' => 'signature']
-    ]
+        ['label' => get_string('signature', 'practicalassessment'), 'type' => 'signature'],
+    ],
 ];
 
 $submission = $DB->get_record('practicalassessment_submission', [
     'practicalassessmentid' => $assessment->id,
-    'userid' => $USER->id
+    'userid' => $USER->id,
 ]);
 
 echo $OUTPUT->header();
@@ -93,26 +93,27 @@ if (!empty($assessment->intro)) {
 
 if (has_capability('mod/practicalassessment:submit', $context)) {
     echo \mod_practicalassessment\output\student::render($manifest, $submission, $cm->id);
-    
-    $skillsCount = count($manifest['skillsChecklist'] ?? []);
-    $completedCount = 0;
+
+    $skillscount = count($manifest['skillsChecklist'] ?? []);
+    $completedcount = 0;
     if ($submission && !empty($submission->skills_completed)) {
-        $completedSkills = json_decode($submission->skills_completed, true) ?? [];
-        $completedCount = count($completedSkills);
+        $completedskills = json_decode($submission->skills_completed, true) ?? [];
+        $completedcount = count($completedskills);
     }
-    $progressPercent = $skillsCount > 0 ? round(($completedCount / $skillsCount) * 100) : 0;
-    
-    echo '<div class="pa-completion-ring" id="pa-progress-ring" title="' . $progressPercent . '% complete">';
+    $progresspercent = $skillscount > 0 ? round(($completedcount / $skillscount) * 100) : 0;
+
+    echo '<div class="pa-completion-ring" id="pa-progress-ring" title="' . $progresspercent . '% complete">';
     echo '<svg viewBox="0 0 60 60">';
     echo '<circle class="pa-completion-ring-bg" cx="30" cy="30" r="26"></circle>';
     $circumference = 2 * 3.14159 * 26;
-    $offset = $circumference - ($progressPercent / 100) * $circumference;
-    $ringClass = $progressPercent === 100 ? 'pa-completion-ring-progress complete' : 'pa-completion-ring-progress';
-    echo '<circle class="' . $ringClass . '" cx="30" cy="30" r="26" stroke-dasharray="' . $circumference . '" stroke-dashoffset="' . $offset . '"></circle>';
-    echo '<text class="pa-completion-ring-text" x="30" y="28">' . $progressPercent . '%</text>';
+    $offset = $circumference - ($progresspercent / 100) * $circumference;
+    $ringclass = $progresspercent === 100 ? 'pa-completion-ring-progress complete' : 'pa-completion-ring-progress';
+    echo '<circle class="' . $ringclass . '" cx="30" cy="30" r="26" stroke-dasharray="' . $circumference .
+        '" stroke-dashoffset="' . $offset . '"></circle>';
+    echo '<text class="pa-completion-ring-text" x="30" y="28">' . $progresspercent . '%</text>';
     echo '<text class="pa-completion-ring-label" x="30" y="38">' . get_string('progress', 'practicalassessment') . '</text>';
     echo '</svg>';
-    echo '<div class="pa-completion-ring-tooltip">' . $completedCount . ' of ' . $skillsCount . ' skills completed</div>';
+    echo '<div class="pa-completion-ring-tooltip">' . $completedcount . ' of ' . $skillscount . ' skills completed</div>';
     echo '</div>';
 }
 
@@ -123,7 +124,7 @@ if (has_capability('mod/practicalassessment:grade', $context)) {
 
 echo '</div>';
 
-// Load required strings for JavaScript
+// Load required strings for JavaScript.
 $PAGE->requires->string_for_js('draftsaved', 'mod_practicalassessment');
 $PAGE->requires->string_for_js('autosaving', 'mod_practicalassessment');
 $PAGE->requires->string_for_js('savedraft', 'mod_practicalassessment');

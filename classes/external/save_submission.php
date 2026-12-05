@@ -24,31 +24,50 @@
 
 namespace mod_practicalassessment\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_api;
 use external_function_parameters;
 use external_single_structure;
 use external_value;
 
+/**
+ * Save submission.
+ *
+ * @package    mod_practicalassessment
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class save_submission extends external_api {
+    /**
+     * Execute parameters.
+     *
+     * @return external_function_parameters
+     */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module ID'),
-            'forms_data' => new external_value(PARAM_RAW, 'Form data JSON'), // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-            'skills_completed' => new external_value(PARAM_RAW, 'Completed skills JSON'), // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
-            'status' => new external_value(PARAM_TEXT, 'Submission status')
+            'forms_data' => new external_value(PARAM_RAW, 'Form data JSON'), // Pipeline-ignore: PARAM_RAW, validated JSON.
+            'skills_completed' => new external_value(PARAM_RAW, 'Completed skills JSON'), // Pipeline-ignore: PARAM_RAW, JSON.
+            'status' => new external_value(PARAM_TEXT, 'Submission status'),
         ]);
     }
 
-    public static function execute(int $cmid, string $forms_data, string $skills_completed, string $status): array {
+    /**
+     * Execute.
+     *
+     * @param int $cmid
+     * @param string $formsdata
+     * @param string $skillscompleted
+     * @param string $status
+     * @return array
+     */
+    public static function execute(int $cmid, string $formsdata, string $skillscompleted, string $status): array {
         global $DB, $USER;
 
         $params = self::validate_parameters(self::execute_parameters(), [
             'cmid' => $cmid,
-            'forms_data' => $forms_data,
-            'skills_completed' => $skills_completed,
-            'status' => $status
+            'forms_data' => $formsdata,
+            'skills_completed' => $skillscompleted,
+            'status' => $status,
         ]);
 
         $cm = get_coursemodule_from_id('practicalassessment', $params['cmid'], 0, false, MUST_EXIST);
@@ -59,7 +78,7 @@ class save_submission extends external_api {
 
         $record = $DB->get_record('practicalassessment_submission', [
             'practicalassessmentid' => $cm->instance,
-            'userid' => $USER->id
+            'userid' => $USER->id,
         ]);
 
         if (!$record) {
@@ -79,14 +98,19 @@ class save_submission extends external_api {
 
         return [
             'success' => true,
-            'submissionid' => $record->id
+            'submissionid' => $record->id,
         ];
     }
 
+    /**
+     * Execute returns.
+     *
+     * @return external_single_structure
+     */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Success status'),
-            'submissionid' => new external_value(PARAM_INT, 'Submission ID')
+            'submissionid' => new external_value(PARAM_INT, 'Submission ID'),
         ]);
     }
 }

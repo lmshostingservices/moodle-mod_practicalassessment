@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_practicalassessment';
-$plugin->version   = 2026082901;   // 2026-07-22, v3.2.19
-$plugin->requires = 2022112800;
+$plugin->version   = 2026120500;
+$plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '3.2.26'; // RELEASE RECOVERY: Republished the reviewed authoritative source under a new immutable tag because the historical tag contained a different source tree. No functional changes.
-$plugin->supported = [401, 500];
+$plugin->release = '3.2.27';
+$plugin->supported = [405, 503];
