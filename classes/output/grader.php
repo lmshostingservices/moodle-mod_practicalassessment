@@ -169,7 +169,7 @@ class grader {
         $out .= html_writer::tag('h3', get_string('assessmentoutcome', 'practicalassessment'));
 
         $outcomes = [
-            '' => get_string('select', 'form'),
+            '' => get_string('select'),
             'C' => get_string('competent', 'practicalassessment'),
             'NYC' => get_string('notyetcompetent', 'practicalassessment'),
         ];
