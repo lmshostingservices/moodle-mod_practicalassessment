@@ -1,3 +1,8 @@
+## 3.2.28 - 2026-12-08
+
+- Removed two internal development notes (AUDIT_REPORT.md, BUILD_PLAN.md) from the package. No change to what teachers or students see.
+- Tested on Moodle 4.5, 5.2 and 5.3. Nothing to do after upgrading.
+
 ## 3.2.27 - 2026-12-05
 
 - First release on the LMS Labs store. Now supported on Moodle 4.5 to 5.3 (was 4.1 to 5.0).

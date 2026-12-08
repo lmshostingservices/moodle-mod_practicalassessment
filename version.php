@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_practicalassessment';
-$plugin->version   = 2026120500;
+$plugin->version   = 2026120800;
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '3.2.27';
+$plugin->release = '3.2.28';
 $plugin->supported = [405, 503];
